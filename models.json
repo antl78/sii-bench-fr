@@ -1,0 +1,68 @@
+{
+  "_commentaire": "Noms de modèles à vérifier dans la doc de chaque fournisseur avant le premier lancement : ils changent souvent. Le nom réellement servi par l'API est enregistré dans chaque réponse (champ model_returned).",
+  "defaults": {
+    "temperature": 0.0,
+    "max_tokens": 2000,
+    "timeout_s": 120
+  },
+  "providers": {
+    "gemini": {
+      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "api_key_env": "GEMINI_API_KEY",
+      "min_interval_s": 12.5,
+      "_note": "offre gratuite Gemini 3.8 Flash : 5 requêtes/min, 20 requêtes/jour (19/10/2026)"
+    },
+    "mistral": {
+      "base_url": "https://api.mistral.ai/v1",
+      "api_key_env": "MISTRAL_API_KEY",
+      "min_interval_s": 2
+    },
+    "ollama": {
+      "base_url": "http://localhost:11434/v1",
+      "api_key_env": null,
+      "min_interval_s": 0
+    },
+    "openai": {
+      "base_url": "https://api.openai.com/v1",
+      "api_key_env": "OPENAI_API_KEY",
+      "min_interval_s": 0.5
+    },
+    "anthropic": {
+      "base_url": "https://api.anthropic.com/v1",
+      "api_key_env": "ANTHROPIC_API_KEY",
+      "min_interval_s": 0.5
+    },
+    "mock": {
+      "base_url": null,
+      "api_key_env": null,
+      "min_interval_s": 0
+    }
+  },
+  "models": [
+    {"label": "gemini-flash",   "provider": "gemini",  "model": "gemini-3.8-flash",     "enabled": true,
+     "settings": {"max_tokens": 8000, "timeout_s": 300}, "_note": "modèle à réflexion : les tokens de réflexion comptent dans max_tokens"},
+    {"label": "mistral-large",  "provider": "mistral", "model": "mistral-large-2512",   "enabled": false, "_note": "403 tier_not_allowed sur l'offre gratuite (19/10/2026)"},
+    {"label": "mistral-medium", "provider": "mistral", "model": "mistral-medium-latest", "enabled": false, "_note": "429 persistant sur l'offre gratuite (19/10/2026)"},
+    {"label": "ministral-14b",  "provider": "mistral", "model": "ministral-14b-2512",   "enabled": true, "_note": "modèle moyen"},
+    {"label": "ministral-8b",   "provider": "mistral", "model": "ministral-8b-2512",    "enabled": true, "_note": "petit modèle ; très verbeux (D03 > 2000 tokens)",
+     "settings": {"max_tokens": 4000}},
+    {"label": "mistral-small",  "provider": "mistral", "model": "mistral-small-2603",   "enabled": false, "_note": "429 persistant sur l'offre gratuite (19/10/2026)"},
+    {"label": "qwen-local",     "provider": "ollama",  "model": "qwen2.5:7b",           "enabled": true,
+     "settings": {"timeout_s": 600}, "_note": "en local, une réponse peut prendre plusieurs minutes sans carte graphique"},
+    {"label": "gpt",            "provider": "openai",    "model": "gpt-4o-mini",      "enabled": false},
+    {"label": "claude-haiku",   "provider": "anthropic", "model": "claude-haiku-5-5", "enabled": false},
+    {"label": "mock",           "provider": "mock",    "model": "mock-echo",            "enabled": false}
+  ],
+  "judges": [
+    {"label": "juge-claude", "provider": "anthropic", "model": "claude-sonnet-5-5",
+     "exclude_providers": ["anthropic"],
+     "settings": {"max_tokens": 1500, "timeout_s": 180},
+     "_note": "ne note pas les réponses de modèles Anthropic (pas d'auto-évaluation)"},
+    {"label": "juge-gpt", "provider": "openai", "model": "gpt-6",
+     "exclude_providers": ["openai", "openai-web"],
+     "settings": {"max_tokens": 1500, "timeout_s": 180},
+     "_note": "NON TESTÉ : nom d'API « gpt-6 » non vérifié dans la doc OpenAI, à confirmer avant tout lancement ; ne note pas les réponses de ChatGPT"},
+    {"label": "juge-mock", "provider": "mock", "model": "mock-judge", "exclude_providers": [],
+     "_note": "faux juge pour tester sans réseau (--dry-run)"}
+  ]
+}

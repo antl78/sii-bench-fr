@@ -1,0 +1,12 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+
+# Essais sans réseau
+results/*_dryrun.jsonl
+
+# Fichiers personnels et sorties de travail, à ne jamais publier
+Claude outputs/
+*.pdf

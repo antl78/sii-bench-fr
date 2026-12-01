@@ -1,0 +1,23 @@
+Données du benchmark : licence Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 Antoine Lay
+
+S'appliquent à cette licence :
+- data/          (questions, points clés attendus et références)
+- prompts/       (prompt système et grille du juge)
+- results/       (réponses collectées et jugements)
+- les rapports RESULTATS.md, premiers_resultats_juge_v1.md et premiers_constats_v1.md
+
+Vous pouvez partager et adapter ces contenus, y compris à des fins commerciales,
+à condition de citer l'auteur, d'indiquer un lien vers la licence et de signaler
+les modifications éventuelles.
+
+Texte complet de la licence : https://creativecommons.org/licenses/by/4.0/legalcode.fr
+Résumé : https://creativecommons.org/licenses/by/4.0/deed.fr
+
+Les réponses contenues dans results/ ont été générées par des modèles de langage
+tiers (Google, Mistral AI, Alibaba/Qwen, OpenAI) et sont publiées à des fins
+d'évaluation. Elles peuvent contenir des informations médicales fausses : voir
+l'avertissement du README.
+
+Le code (fichiers .py) est sous licence MIT : voir LICENSE.
